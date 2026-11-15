@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { getPosts, getSite } from "@/app/lib/content";
+import { getPosts } from "@/app/lib/content";
 import getMetadata from "@/app/lib/metadata";
 import { Container, Section } from "@/components/layout-primitives";
-import { PageHeader } from "@/components/page-header";
 import { formatDate } from "@/app/utils/format-date";
 
 export const metadata = getMetadata({
@@ -13,25 +12,10 @@ export const metadata = getMetadata({
 });
 
 export default async function WritingPage() {
-  const [posts, site] = await Promise.all([getPosts(), getSite()]);
+  const posts = await getPosts();
 
   return (
     <>
-      <PageHeader
-        eyebrow="Writing"
-        title="Notes on what I'm building and learning."
-        lede="Published here and on Substack. Posts marked ↗ open on Substack, where the canonical copy lives."
-      >
-        <a
-          href={site.externalBlog.profileUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-8 inline-block border border-[var(--color-line-bright)] px-5 py-2.5 font-mono text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent-bright)]"
-        >
-          Subscribe on Substack ↗
-        </a>
-      </PageHeader>
-
       <Section>
         <Container>
           {posts.length === 0 ? (

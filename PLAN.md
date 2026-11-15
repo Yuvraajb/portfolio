@@ -79,7 +79,7 @@ not a second design.
 | Section headings | `ScrollFloat`, `ShinyText` | |
 | Nav | `PillNav` or `GooeyNav` | |
 | Cursor | `TargetCursor` | Reticle = instrument language |
-| Footer / contact | `StarBorder`, `Magnet` | |
+| Footer / contact | `AxialBeam` (in-house, Pro API), `SlingButton` | |
 | 404 | `FaultyTerminal` | On-theme |
 
 ---

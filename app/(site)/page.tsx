@@ -1,8 +1,12 @@
-import { getBooks, getFeaturedProjects, getPosts, getSite } from "@/app/lib/content";
+import {
+  getBooks,
+  getFeaturedProjects,
+  getPosts,
+  getSite,
+} from "@/app/lib/content";
 import { fetchProfileStats } from "@/app/lib/sources/github";
 import { fetchContributions } from "@/app/lib/sources/github-contributions";
 import getMetadata from "@/app/lib/metadata";
-import { Hero } from "./components/hero";
 import { Pillars } from "./components/pillars";
 import {
   BookshelfTeaser,
@@ -36,12 +40,6 @@ export default async function LandingPage() {
 
   return (
     <>
-      <Hero
-        name={site.name}
-        tagline={site.tagline}
-        roles={site.roles}
-        role={site.role}
-      />
       <StackMarquee stack={site.stack} />
       <Pillars pillars={site.pillars} stats={stats} />
       <FeaturedWork projects={projects} contributions={contributions} />

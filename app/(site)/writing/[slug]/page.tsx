@@ -48,7 +48,7 @@ export default async function PostPage({ params }: Params) {
       <header className="relative overflow-hidden border-b border-[var(--color-line)] pt-36 pb-14 md:pt-44 md:pb-16">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_100%_at_0%_0%,rgba(59,130,246,0.08),transparent)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_100%_at_0%_0%,color-mix(in_srgb,var(--color-accent)_8%,transparent),transparent)]"
         />
         <Container className="relative">
           <Link

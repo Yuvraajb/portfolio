@@ -42,7 +42,56 @@
   --dur-slow: 640ms;
 }
 
+/* Registered so the accent can *transition* between sections; an unregistered
+   custom property would snap. */
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3b82f6;
+}
+@property --color-accent-bright {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7dd3fc;
+}
+
+@keyframes hero-swap {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6px);
+  }
+}
+
+/* Each section carries its own accent (meanings in components/sections.ts).
+   Keyed off the `data-section` marker the layout's hero renders, so the
+   server HTML already has the right colour, and the nav glides to the new
+   hue in step with the glyph field. Lives in `base`, which outranks the
+   `theme` layer the defaults come from; an unlayered top-level rule here gets
+   dropped by the Tailwind build. */
 @layer base {
+  :root {
+    transition:
+      --color-accent 900ms var(--ease-out-expo),
+      --color-accent-bright 900ms var(--ease-out-expo);
+  }
+  :root:has([data-section="work"]) {
+    --color-accent: #f97316;
+    --color-accent-bright: #fdba74;
+  }
+  :root:has([data-section="writing"]) {
+    --color-accent: #8b5cf6;
+    --color-accent-bright: #c4b5fd;
+  }
+  :root:has([data-section="bookshelf"]) {
+    --color-accent: #10b981;
+    --color-accent-bright: #6ee7b7;
+  }
+  :root:has([data-section="about"]) {
+    --color-accent: #f43f5e;
+    --color-accent-bright: #fda4af;
+  }
+
   * {
     border-color: var(--color-line);
   }

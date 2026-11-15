@@ -66,7 +66,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="flex min-h-full flex-col overflow-x-clip">
+      {/* Browser extensions (Grammarly, password managers) stamp attributes
+          onto <body> before React loads, which reads as a hydration
+          mismatch. This only silences attribute diffs on <body> itself —
+          everything inside is still checked. */}
+      <body
+        className="flex min-h-full flex-col overflow-x-clip"
+        suppressHydrationWarning
+      >
         {children}
         <Telemetry />
         <Analytics />

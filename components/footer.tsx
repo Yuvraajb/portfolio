@@ -6,11 +6,16 @@ import type { SiteContent } from "@/app/lib/content/types";
  * fields on the right. Mono throughout, in keeping with the instrument system.
  */
 export const Footer = ({ site }: { site: SiteContent }) => (
-  <footer className="mt-32 border-t border-[var(--color-line)]">
+  <footer
+    // Positioned so it paints over the contact section's light, which runs
+    // on beneath it; on the home page that light *is* the boundary, so the
+    // hairline steps aside there.
+    className="relative mt-32 border-t border-[var(--color-line)] [text-shadow:0_1px_10px_rgba(7,8,10,0.7)] [body:has(#contact)_&]:border-transparent"
+  >
     <div className="mx-auto w-full max-w-[1200px] px-6 py-16 lg:px-10">
       <div className="flex flex-col gap-12 md:flex-row md:justify-between">
         <div className="max-w-sm">
-          <p className="eyebrow mb-4">Elsewhere</p>
+          <p className="eyebrow mb-4 !text-[var(--color-muted)]">Elsewhere</p>
           <ul className="flex flex-col">
             {site.social.map((link) => (
               <li key={link.url}>
@@ -20,10 +25,10 @@ export const Footer = ({ site }: { site: SiteContent }) => (
                   rel="noreferrer"
                   className="group flex items-center justify-between border-b border-[var(--color-line)] py-3 transition-colors hover:border-[var(--color-line-bright)]"
                 >
-                  <span className="font-mono text-sm text-[var(--color-muted)] transition-colors group-hover:text-[var(--color-ink)]">
+                  <span className="font-mono text-sm text-[var(--color-ink)] transition-colors group-hover:text-white">
                     {link.label}
                   </span>
-                  <span className="font-mono text-xs text-[var(--color-faint)] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-accent-bright)]">
+                  <span className="font-mono text-xs text-[var(--color-muted)] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--color-accent-bright)]">
                     ↗
                   </span>
                 </a>
@@ -40,12 +45,12 @@ export const Footer = ({ site }: { site: SiteContent }) => (
         </div>
       </div>
 
-      <div className="mt-16 flex flex-col gap-3 border-t border-[var(--color-line)] pt-6 font-mono text-[11px] text-[var(--color-faint)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-16 flex flex-col gap-3 border-t border-[var(--color-line)] pt-6 font-mono text-[11px] text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
         <p className="flex items-center gap-4">
-          <Link href="/lab" className="transition-colors hover:text-[var(--color-muted)]">
+          <Link href="/lab" className="transition-colors hover:text-[var(--color-ink)]">
             /lab
           </Link>
           <span>Built with Next.js · React Bits · WebGL</span>
@@ -65,18 +70,18 @@ const Field = ({
   href?: string;
 }) => (
   <div className="flex flex-col gap-1">
-    <span className="text-[var(--color-faint)] uppercase tracking-[0.18em] text-[10px]">
+    <span className="text-[var(--color-muted)] uppercase tracking-[0.18em] text-[10px]">
       {label}
     </span>
     {href ? (
       <a
         href={href}
-        className="text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent-bright)]"
+        className="text-[var(--color-ink)] transition-colors hover:text-[var(--color-accent-bright)]"
       >
         {value}
       </a>
     ) : (
-      <span className="text-[var(--color-muted)]">{value}</span>
+      <span className="text-[var(--color-ink)]">{value}</span>
     )}
   </div>
 );

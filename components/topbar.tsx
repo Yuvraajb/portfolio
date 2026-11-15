@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { NavLink } from "@/app/lib/content/types";
 
 /**
@@ -14,29 +14,12 @@ export const Topbar = ({ links }: { links: NavLink[] }) => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [clock, setClock] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const tick = () =>
-      setClock(
-        new Intl.DateTimeFormat("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-          timeZone: "America/Los_Angeles",
-        }).format(new Date()),
-      );
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
   }, []);
 
   const isActive = (url: string) =>
@@ -55,7 +38,6 @@ export const Topbar = ({ links }: { links: NavLink[] }) => {
           href="/"
           className="group flex items-center gap-2.5 font-mono text-sm tracking-tight"
         >
-          <span className="inline-block size-1.5 rounded-full bg-[var(--color-accent)] transition-transform duration-300 group-hover:scale-150" />
           <span className="text-[var(--color-ink)]">yuvraaj</span>
           <span className="text-[var(--color-faint)]">bhatter</span>
         </Link>
@@ -83,13 +65,8 @@ export const Topbar = ({ links }: { links: NavLink[] }) => {
             ))}
           </ul>
 
-          {/* Local time — the small "this is a live instrument" signal. */}
-          <span
-            suppressHydrationWarning
-            className="font-mono text-[11px] tabular-nums text-[var(--color-faint)]"
-          >
-            SJC {clock}
-          </span>
+          {/* Age, ticking — the small "this is a live instrument" signal. */}
+          <AgeTicker />
         </div>
 
         <button
@@ -142,5 +119,66 @@ export const Topbar = ({ links }: { links: NavLink[] }) => {
         </ul>
       </div>
     </header>
+  );
+};
+
+/** 9 July 2006, 8:30 AM Pacific. */
+const BORN = Date.parse("2006-07-09T08:30:00-07:00");
+const YEAR_MS = 365.2425 * 24 * 60 * 60 * 1000;
+const DECIMALS = 11;
+
+/**
+ * Age in years, to eleven decimals, rewritten every frame. The whole years
+ * are always the light-blue home accent, whatever section is showing.
+ * Written straight to the DOM — a React render per frame for one string
+ * would be waste.
+ */
+const AgeTicker = () => {
+  const whole = useRef<HTMLSpanElement>(null);
+  const fraction = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    let timer = 0;
+    let last = 0;
+    const tick = (now = performance.now()) => {
+      // ~30 updates a second: the trailing digits blur past either way, and
+      // this halves the layout work the nav does on every page.
+      if (!reduce && now - last < 33) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      last = now;
+      const [w, f] = ((Date.now() - BORN) / YEAR_MS).toFixed(DECIMALS).split(".");
+      if (whole.current) whole.current.textContent = w;
+      if (fraction.current) fraction.current.textContent = `.${f}`;
+      if (reduce) timer = window.setTimeout(tick, 1000);
+      else raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  return (
+    <span className="flex items-baseline font-mono text-[11px] tabular-nums">
+      <span ref={whole} className="text-[#7dd3fc]">
+        {/* Placeholder width until the first frame, so the nav doesn't shift. */}
+        00
+      </span>
+      <span
+        ref={fraction}
+        aria-hidden
+        className="text-[var(--color-ink)]"
+      >
+        .00000000000
+      </span>
+      <span className="ml-1.5 font-serif text-[12px] text-[var(--color-muted)] italic">
+        yrs old
+      </span>
+    </span>
   );
 };

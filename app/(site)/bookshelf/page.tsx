@@ -1,7 +1,6 @@
-import { getBooksByStatus, getSite } from "@/app/lib/content";
+import { getBooksByStatus } from "@/app/lib/content";
 import getMetadata from "@/app/lib/metadata";
 import { Container, Section } from "@/components/layout-primitives";
-import { PageHeader } from "@/components/page-header";
 import type { Book } from "@/app/lib/content/types";
 
 export const metadata = getMetadata({
@@ -12,26 +11,10 @@ export const metadata = getMetadata({
 });
 
 export default async function BookshelfPage() {
-  const [shelves, site] = await Promise.all([getBooksByStatus(), getSite()]);
-  const total = Object.values(shelves).flat().length;
+  const shelves = await getBooksByStatus();
 
   return (
     <>
-      <PageHeader
-        eyebrow="Bookshelf"
-        title="What I'm reading."
-        lede={`${total} books, synced from Goodreads.`}
-      >
-        <a
-          href={site.goodreads.profileUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-8 inline-block border border-[var(--color-line-bright)] px-5 py-2.5 font-mono text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent-bright)]"
-        >
-          Goodreads profile ↗
-        </a>
-      </PageHeader>
-
       <Section>
         <Container className="flex flex-col gap-16">
           <Shelf title="Currently reading" books={shelves["currently-reading"]} />

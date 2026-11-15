@@ -2,7 +2,6 @@ import Image from "next/image";
 import { getSite } from "@/app/lib/content";
 import getMetadata from "@/app/lib/metadata";
 import { Container, Section } from "@/components/layout-primitives";
-import { PageHeader } from "@/components/page-header";
 
 export const metadata = getMetadata({
   title: "About",
@@ -45,8 +44,6 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHeader eyebrow="About" title="Hi, I'm Yuvraaj." />
-
       <Section>
         <Container>
           <div className="grid gap-14 lg:grid-cols-[1fr_300px]">
