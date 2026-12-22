@@ -22,6 +22,16 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    // Vendored verbatim as delivered: a framework-free ES module that draws
+    // the About page's 3D room. Kept byte-for-byte so a new build can be
+    // dropped in without a diff, which means its terse style stands.
+    files: ["components/writing-room/writing-room.js"],
+    rules: {
+      "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
+  {
     // Vendored verbatim from the React Bits registry. Kept byte-for-byte as
     // shipped so re-running `shadcn add` never conflicts — which means their
     // ref-during-render and dep-array patterns have to be tolerated here.

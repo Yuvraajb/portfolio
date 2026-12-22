@@ -273,3 +273,16 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Typewriter caret at the end of the About copy. `steps(1)` so it snaps
+   on and off like a terminal cursor rather than fading. */
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}

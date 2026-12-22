@@ -178,7 +178,10 @@ export const SectionHero = ({ site }: { site: HeroSite }) => {
   return (
     <>
       <span hidden data-section={section} />
-      {root ? <Hero id={root} site={site} /> : null}
+      {/* About opts out of the shared glyph field: that page has its own
+          hero — the 3D writing room — and two GPU surfaces on one screen
+          would blow the one-surface-per-viewport budget in PLAN.md. */}
+      {root && root !== "about" ? <Hero id={root} site={site} /> : null}
     </>
   );
 };
